@@ -1,8 +1,11 @@
 
+// store/chatSlice.ts
 
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 export interface Message {
+  thinkText: any;
+  reasoning: string | undefined;
   sender: "user" | "bot";
   text?: string;
   fileUrl?: string;
@@ -78,3 +81,6 @@ export const {
 } = chatSlice.actions;
 
 export default chatSlice.reducer;
+
+
+

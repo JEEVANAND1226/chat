@@ -1,5 +1,5 @@
 
-// ClientThemeProvider.tsx
+// components/ClientThemeProvider.tsx
 
 "use client";
 import { ChakraProvider, extendTheme } from "@chakra-ui/react";

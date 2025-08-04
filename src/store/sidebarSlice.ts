@@ -1,3 +1,6 @@
+
+// store/sidebarSlice.ts
+
 import { createSlice } from "@reduxjs/toolkit";
 
 interface SidebarState {

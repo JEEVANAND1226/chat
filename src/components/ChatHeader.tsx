@@ -1,5 +1,5 @@
 
-
+// components/ChatHeader.tsx
 
 import { Box, Text, Flex, Spacer } from "@chakra-ui/react";
 import UserProfile from "./UserProfile";

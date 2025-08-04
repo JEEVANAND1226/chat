@@ -1,3 +1,6 @@
+
+// app/layout.tsx
+
 import "./globals.css";
 import ClientThemeProvider from "@/components/ClientThemeProvider";
 import Providers from "./providers";

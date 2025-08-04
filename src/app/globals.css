@@ -1,3 +1,6 @@
+
+
+
 html, body {
   margin: 0;
   padding: 0;
@@ -13,7 +16,7 @@ html, body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: #5a5a5a; /* ⬅️ changed from #3b82f6 (blue) */
+  background-color: #5a5a5a; 
   border-radius: 3px;
 }
 

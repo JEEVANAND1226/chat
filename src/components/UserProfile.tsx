@@ -1,3 +1,6 @@
+
+// components/UserProfile.tsx
+
 import {
   Avatar,
   Popover,

@@ -1,3 +1,6 @@
+
+// store/store.ts
+
 import { configureStore } from "@reduxjs/toolkit";
 import chatReducer from "./chatSlice";
 import userReducer from "./userSlice";

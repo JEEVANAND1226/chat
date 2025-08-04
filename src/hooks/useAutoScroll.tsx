@@ -1,3 +1,6 @@
+
+//hooks/useAutoScroll.tsx
+
 import { useEffect, useRef } from "react";
 
 export function useAutoScroll(dep: any) {

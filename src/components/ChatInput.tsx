@@ -1,6 +1,5 @@
 
-
-// ChatInput.tsx
+// components/ChatInput.tsx
 
 "use client";
 import {
@@ -23,17 +22,26 @@ export default function ChatInput() {
   const fileRef = useRef<HTMLInputElement | null>(null);
   const dispatch = useDispatch();
   const { activeChatIndex } = useSelector((state: RootState) => state.chat);
+const sendText = async () => {
+  if (!text.trim()) return;
+  dispatch(addMessage({ chatIndex: activeChatIndex, message: { sender: "user", text } }));
+  dispatch(setLoading(true));
+  setText("");
 
-  const sendText = () => {
-    if (!text.trim()) return;
-    dispatch(addMessage({ chatIndex: activeChatIndex, message: { sender: "user", text } }));
-    dispatch(setLoading(true));
-    setText("");
-    setTimeout(() => {
-      dispatch(addMessage({ chatIndex: activeChatIndex, message: { sender: "bot", text: "AI reply!" } }));
-      dispatch(setLoading(false));
-    }, 1000);
-  };
+  try {
+    const res = await fetch("/api/nvd", { // <-- changed from /api/gemini to /api/nvd
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt: text }),
+    });
+    const data = await res.json();
+    dispatch(addMessage({ chatIndex: activeChatIndex, message: { sender: "bot", text: data.text || "No response from NVD." } }));
+  } catch (err) {
+    dispatch(addMessage({ chatIndex: activeChatIndex, message: { sender: "bot", text: "Failed to fetch NVD response." } }));
+  } finally {
+    dispatch(setLoading(false));
+  }
+};
 
   const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -84,7 +92,7 @@ export default function ChatInput() {
           {/* Left: Add + Option Buttons */}
           <HStack spacing={2}>
             <Avatar
-              size="sm"
+              size="md"
               bg="#1b1c1d"
               color="gray"
               onClick={() => fileRef.current?.click()}
@@ -92,7 +100,7 @@ export default function ChatInput() {
               _hover={{ color: "white", bg: "#3A3A42", boxShadow: "2px white" }}
             />
             <Button
-              size="sm"
+              size="md"
               bg="#1b1c1d"
               borderRadius="full"
               fontFamily="Poppins"
@@ -103,7 +111,7 @@ export default function ChatInput() {
               Deep Research
             </Button>
             <Button
-              size="sm"
+              size="md"
               bg="#1b1c1d"
               borderRadius="full"
               fontFamily="Poppins"
@@ -114,7 +122,7 @@ export default function ChatInput() {
               Canvas
             </Button>
             <Button
-              size="sm"
+              size="md"
               bg="#1b1c1d"
               borderRadius="full"
               fontFamily="Poppins"
@@ -128,7 +136,7 @@ export default function ChatInput() {
 
           {/* Right: Send Button */}
           <Avatar
-            size="sm"
+            size="md"
             bg="#1b1c1d"
             color="gray"
             onClick={sendText}
