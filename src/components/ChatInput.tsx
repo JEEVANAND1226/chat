@@ -1,5 +1,8 @@
 
-// components/ChatInput.tsx
+// // components/ChatInput.tsx
+
+
+
 
 "use client";
 import {
@@ -14,34 +17,43 @@ import {
 import { useState, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "@/store";
-import { addMessage, setLoading } from "@/store";
+import { addMessage, setLoading, appendBotMessage } from "@/store";
 import { ArrowForwardIcon, AddIcon } from "@chakra-ui/icons";
-
+import { fetchNVDStream } from "@/app/lib/nvdActions"; 
 export default function ChatInput() {
   const [text, setText] = useState("");
   const fileRef = useRef<HTMLInputElement | null>(null);
   const dispatch = useDispatch();
   const { activeChatIndex } = useSelector((state: RootState) => state.chat);
-const sendText = async () => {
-  if (!text.trim()) return;
-  dispatch(addMessage({ chatIndex: activeChatIndex, message: { sender: "user", text } }));
-  dispatch(setLoading(true));
-  setText("");
 
-  try {
-    const res = await fetch("/api/nvd", { // <-- changed from /api/gemini to /api/nvd
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ prompt: text }),
-    });
-    const data = await res.json();
-    dispatch(addMessage({ chatIndex: activeChatIndex, message: { sender: "bot", text: data.text || "No response from NVD." } }));
-  } catch (err) {
-    dispatch(addMessage({ chatIndex: activeChatIndex, message: { sender: "bot", text: "Failed to fetch NVD response." } }));
-  } finally {
-    dispatch(setLoading(false));
-  }
-};
+  const sendText = () => {
+    if (!text.trim()) return;
+
+    // Add User Message
+    dispatch(addMessage({ chatIndex: activeChatIndex, message: { sender: "user", text } }));
+
+    // Add Empty Bot Message Placeholder
+    dispatch(addMessage({ chatIndex: activeChatIndex, message: { sender: "bot", text: "" } }));
+    dispatch(setLoading(true));
+
+    const prompt = text;
+    setText("");
+
+    fetchNVDStream(
+      prompt,
+      (token) => {
+        dispatch(appendBotMessage({ chatIndex: activeChatIndex, text: token }));
+      },
+      () => {
+        dispatch(setLoading(false));
+      },
+      (error) => {
+        console.error("Streaming Error:", error);
+        dispatch(appendBotMessage({ chatIndex: activeChatIndex, text: "\n[Failed to fetch response]" }));
+        dispatch(setLoading(false));
+      }
+    );
+  };
 
   const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -58,17 +70,18 @@ const sendText = async () => {
   };
 
   return (
-    <VStack p={4} spacing={2} align="center" bg="#1b1c1d" width="100%" >
+    <VStack p={4} spacing={2} align="center" bg="#f9fafb" width="100%">
       <input type="file" ref={fileRef} onChange={handleFile} style={{ display: "none" }} />
 
       <Box
-        bg="#1b1c1d"
+        bg="#FFFFFF"
         borderRadius="3xl"
         width="100%"
         maxW="760px"
         mx="auto"
         p={4}
-        border="1px" borderColor="gray"
+        border="1px"
+        borderColor="gray"
       >
         {/* Input Field */}
         <Input
@@ -76,15 +89,15 @@ const sendText = async () => {
           onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && sendText()}
           placeholder="Ask Scirex..."
-          bg="#1b1c1d"
-          color="white"
+          bg="#FFFFFF"
+          color="#4b5563"
           border="none"
           borderRadius="md"
           h="50px"
           mb={3}
           fontFamily="Poppins"
           _focus={{ boxShadow: "none" }}
-          _placeholder={{ color: "gray" }}
+          _placeholder={{ color: "#4b5563" }}
         />
 
         {/* Button Row */}
@@ -93,42 +106,42 @@ const sendText = async () => {
           <HStack spacing={2}>
             <Avatar
               size="md"
-              bg="#1b1c1d"
-              color="gray"
+              bg="#FFFFFF"
+              color="#4b5563"
               onClick={() => fileRef.current?.click()}
               icon={<AddIcon />}
-              _hover={{ color: "white", bg: "#3A3A42", boxShadow: "2px white" }}
+              _hover={{ color: "#4b5563", bg: "#f9fafb", boxShadow: "2px white" }}
             />
             <Button
               size="md"
-              bg="#1b1c1d"
+              bg="#FFFFFF"
               borderRadius="full"
               fontFamily="Poppins"
               variant="ghost"
-              color="gray"
-              _hover={{ color: "white", bg: "#3A3A42" }}
+              color="#2d5f7f"
+              _hover={{ color: "#2d5f7f", bg: "#f9fafb" }}
             >
               Deep Research
             </Button>
             <Button
               size="md"
-              bg="#1b1c1d"
+              bg="#FFFFFF"
               borderRadius="full"
               fontFamily="Poppins"
               variant="ghost"
-              color="gray"
-              _hover={{ color: "white", bg: "#3A3A42" }}
+              color="#2d5f7f"
+              _hover={{ color: "#2d5f7f", bg: "#f9fafb" }}
             >
               Canvas
             </Button>
             <Button
               size="md"
-              bg="#1b1c1d"
+              bg="#FFFFFF"
               borderRadius="full"
               fontFamily="Poppins"
               variant="ghost"
-              color="gray"
-              _hover={{ color: "white", bg: "#3A3A42" }}
+              color="#2d5f7f"
+              _hover={{ color: "#2d5f7f", bg: "#f9fafb" }}
             >
               Image
             </Button>
@@ -137,16 +150,20 @@ const sendText = async () => {
           {/* Right: Send Button */}
           <Avatar
             size="md"
-            bg="#1b1c1d"
-            color="gray"
+            bg={text.trim() ? "#2d5f7f" : "#FFFFFF"}
+            color={text.trim() ? "white" : "#4b5563"}
             onClick={sendText}
             icon={<ArrowForwardIcon />}
-            _hover={{ color: "white", bg: "#3A3A42", boxShadow: "2px white" }}
+            _hover={{
+              color: text.trim() ? "white" : "#2d5f7f",
+              bg: text.trim() ? "#2d5f7f" : "#f9fafb",
+              boxShadow: "2px white"
+            }}
           />
         </HStack>
       </Box>
 
-      <Text fontFamily="Poppins" color="gray " fontSize="md">AI can make mistakes.</Text>
+      <Text fontFamily="Poppins" color="#4b5563 " fontSize="md">AI can make mistakes.</Text>
     </VStack>
   );
 }

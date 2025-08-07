@@ -1,53 +1,49 @@
-// ThinkDropdown.tsx
-import React from "react";
-import { Box, Button, Collapse, Spinner, VStack, Text } from "@chakra-ui/react";
-import { useDisclosure } from "@chakra-ui/react";
+// // src/components/ThinkDropdown.tsx
 
-interface ThinkDropdownProps {
-  reasoning?: string;
-}
+import { Box, Collapse, IconButton, Text, HStack } from "@chakra-ui/react";
+import { ChevronDownIcon, ChevronUpIcon } from "@chakra-ui/icons";
+import { useState } from "react";
 
-export const ThinkDropdown: React.FC<ThinkDropdownProps> = ({ reasoning }) => {
-  const { isOpen, onToggle } = useDisclosure();
-  const [loading, setLoading] = React.useState(false);
-  const [content, setContent] = React.useState<string | null>(null);
-
-  const handleToggle = () => {
-    if (!isOpen) {
-      setLoading(true);
-      setTimeout(() => {
-        setContent(reasoning ?? ""); // show blank or placeholder
-        setLoading(false);
-        onToggle();
-      }, 500);
-    } else {
-      onToggle();
-    }
-  };
+export default function ThinkDropdown({ reasoning }: { reasoning: string }) {
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <VStack align="start" spacing={2} mt={2}>
-      <Button size="sm" variant="ghost" onClick={handleToggle}>
-        {isOpen ? "Hide Reasoning ▲" : "Show Reasoning ▼"}
-      </Button>
+    <Box mb={2}>
+      <HStack
+        spacing={2}
+        align="center"
+        cursor="pointer"
+        onClick={() => setIsOpen(!isOpen)}
+        bg="#ffffff"
+        px={3}
+        py={2}
+        borderRadius="md"
+        width="fit-content"
+      >
+        <Text fontWeight="semibold" fontSize="sm" color="#4b5563">
+          Reasoning
+        </Text>
+        <IconButton
+          aria-label="Toggle Reasoning"
+          icon={isOpen ? <ChevronUpIcon /> : <ChevronDownIcon />}
+          size="xs"
+          variant="ghost"
+        />
+      </HStack>
+
       <Collapse in={isOpen} animateOpacity>
         <Box
+          mt={2}
           p={3}
-          border="1px solid"
-          borderColor="gray.600"
+          bg="#eef2f8"
+          color="#4b5563"
           borderRadius="md"
-          bg="#2a2b2c"
-          w="full"
+          fontSize="sm"
+          whiteSpace="pre-wrap"
         >
-          {loading ? (
-            <Spinner size="sm" />
-          ) : (
-            <Text whiteSpace="pre-wrap">
-              {content || "No reasoning available."}
-            </Text>
-          )}
+          {reasoning}
         </Box>
       </Collapse>
-    </VStack>
+    </Box>
   );
-};
+}

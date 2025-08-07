@@ -31,18 +31,18 @@ export default function UserProfile({
   return (
     <Popover placement="bottom-end" isLazy>
       <PopoverTrigger>
-        <Avatar size="sm" name={name} src={avatarUrl} bg="#1a7283" color="white" cursor="pointer" />
+        <Avatar size="sm" name={name} src={avatarUrl} bg="#2d5f8a" color="white" cursor="pointer" />
       </PopoverTrigger>
             
         <PopoverContent
-            bg="#2d2d30"
-            color="white"
+            bg="#FFFFFF"
+            color="#4b5563"
             borderRadius="2xl"
             boxShadow="lg"
             mt={2}
             width="400px"
             border="2px"
-            borderColor="#282a2c"
+            borderColor="#4b5563"
             _focusVisible={{
                 boxShadow: "none",
                 outline: "none",
@@ -59,7 +59,7 @@ export default function UserProfile({
           </Text>
 
           <Box position="relative" mb={3} mx="auto" width="fit-content">
-            <Avatar size="md" name={name} src={avatarUrl} bg="#1a7283" color="white" />
+            <Avatar size="md" name={name} src={avatarUrl} bg="#2d5f8a" color="white" />
             <IconButton
               aria-label="Upload photo"
               icon={<FiCamera />}
@@ -80,17 +80,17 @@ export default function UserProfile({
 
           <Stack spacing={2} mb={3}>
             <Box>
-            <Button size="md"  variant="outline" borderRadius="2xl" color="#1a7283" _hover={{ bg: "#3b3b3d" }}>
+            <Button size="md"  variant="outline" borderRadius="2xl" color="#2d5f7f" _hover={{ bg: "#f9fafb" }}>
               Manage your Account
             </Button>
             </Box >
             </Stack>
             <Stack direction="row" justify="center" spacing={4} fontSize="xs" color="black" mb={3}>
             <Box >
-            <Button size="md" w="150px" variant="ghost" borderRadius="lg" roundedLeft="3xl" color="white" mr={0.5} bg="#202123" leftIcon={<AddIcon />}>
+            <Button size="md" w="150px" variant="ghost" borderRadius="lg" roundedLeft="3xl" color="#FFFFFF" mr={0.5} bg="#2d5f8a" leftIcon={<AddIcon />}>
               Add Account
             </Button>
-            <Button w="150px"size="md" variant="ghost" roundedRight="3xl" color="white" bg="#202123"  leftIcon={<FiLogOut />}>
+            <Button w="150px"size="md" variant="ghost" roundedRight="3xl" color="#FFFFFF" bg="#2d5f8a"  leftIcon={<FiLogOut />}>
               Sign out
             </Button>
             </Box>
@@ -99,7 +99,7 @@ export default function UserProfile({
 {/* 
           <Divider borderColor="gray.600" mb={2} /> */}
 
-          <Stack direction="row" justify="center" spacing={4} fontSize="xs" color="gray.400">
+          <Stack direction="row" justify="center" spacing={4} fontSize="xs" color="#4b5563" >
             <Text as="button" _hover={{ textDecoration: "underline" }} fontFamily="Poppins" >
               Privacy Policy
             </Text>

@@ -6,9 +6,9 @@ import UserProfile from "./UserProfile";
 
 export default function ChatHeader() {
   return (
-    <Box bg="#1b1c1d" fontFamily="Poppins" p={4} >
+    <Box bg="#FFFFFF" fontFamily="Poppins" p={4} >
       <Flex align="center">
-        <Text fontSize="xl" fontWeight="bold" color="white">
+        <Text fontSize="xl" fontWeight="bold" color="#27272a">
           Scirex Chat
         </Text>
         <Spacer />
